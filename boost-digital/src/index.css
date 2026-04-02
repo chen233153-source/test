@@ -1,0 +1,115 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Reset ───────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  background: #FAF8F5;
+  color: #23232A;
+  font-family: 'Heebo', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+#root {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+/* ── Global Noise Overlay ─────────────────────────────────────── */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.042;
+  width: 100%;
+  height: 100%;
+}
+
+/* ── Magnetic Button Base ─────────────────────────────────────── */
+.btn-magnetic {
+  transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.btn-magnetic:hover { transform: scale(1.03); }
+
+/* ── Link hover lift ──────────────────────────────────────────── */
+.link-lift {
+  transition: transform 0.25s ease, opacity 0.25s ease;
+  display: inline-block;
+}
+.link-lift:hover { transform: translateY(-1px); }
+
+/* ── Scrollbar ────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #FAF8F5; }
+::-webkit-scrollbar-thumb { background: #FCBAEC; border-radius: 99px; }
+
+/* ── Protocol card overflow ────────────────────────────────────── */
+.protocol-card {
+  will-change: transform, opacity, filter;
+}
+
+/* ── EKG waveform animation ───────────────────────────────────── */
+@keyframes ekg {
+  0%   { stroke-dashoffset: 600; }
+  100% { stroke-dashoffset: 0; }
+}
+.ekg-path {
+  stroke-dasharray: 600;
+  stroke-dashoffset: 600;
+  animation: ekg 2.5s linear infinite;
+}
+
+/* ── Laser scan animation ─────────────────────────────────────── */
+@keyframes laser-scan {
+  0%   { transform: translateX(100%); opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { transform: translateX(-100%); opacity: 0; }
+}
+.laser-line {
+  animation: laser-scan 2s ease-in-out infinite;
+}
+
+/* ── Rotating circle ──────────────────────────────────────────── */
+@keyframes rotate-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes rotate-slow-reverse {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(-360deg); }
+}
+.rotate-slow     { animation: rotate-slow 12s linear infinite; transform-origin: center; transform-box: fill-box; }
+.rotate-reverse  { animation: rotate-slow-reverse 8s linear infinite; transform-origin: center; transform-box: fill-box; }
+
+/* ── Cursor blink ─────────────────────────────────────────────── */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+.cursor-blink { animation: blink 1s step-end infinite; }
+
+/* ── Pulse dot ────────────────────────────────────────────────── */
+@keyframes pulse-dot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50%       { transform: scale(1.5); opacity: 0.5; }
+}
+.pulse-dot { animation: pulse-dot 1.5s ease-in-out infinite; }
+
+/* ── Status pulse ─────────────────────────────────────────────── */
+@keyframes status-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4); }
+  50%       { box-shadow: 0 0 0 6px rgba(34, 197, 94, 0); }
+}
+.status-pulse { animation: status-pulse 2s ease infinite; }
